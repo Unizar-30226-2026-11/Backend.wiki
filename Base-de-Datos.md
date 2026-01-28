@@ -392,9 +392,9 @@ npx prisma generate
 ## Recursos Adicionales
 
 - [Documentación oficial de Prisma](https://www.prisma.io/docs/)
-- [Prisma Schema Reference](https://www.prisma.io/docs/reference/api-reference/prisma-schema-reference)
-- [Prisma Client API](https://www.prisma.io/docs/reference/api-reference/prisma-client-reference)
-- [Guía de Migraciones](https://www.prisma.io/docs/concepts/components/prisma-migrate)
+- [Prisma Schema Reference](https://www.prisma.io/docs/orm/reference/prisma-schema-reference)
+- [Prisma Client API](https://www.prisma.io/docs/orm/reference/prisma-client-reference)
+- [Guía de Migraciones](https://www.prisma.io/docs/orm/prisma-migrate)
 - [Supabase Documentation](https://supabase.com/docs)
 
 ## Próximos Pasos
