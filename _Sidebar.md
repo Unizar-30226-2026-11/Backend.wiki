@@ -10,6 +10,7 @@
 ### 🏗️ Arquitectura
 * [Arquitectura del Proyecto](Arquitectura-del-Proyecto)
 * [Base de Datos](Base-de-Datos)
+* [Diccionario de Datos](Diccionario-de-Datos)
 
 ### 🔌 API Reference
 * [API Reference](API-Reference)

@@ -11,6 +11,7 @@
 ### 🏗️ Arquitectura
 - **[Arquitectura del Proyecto](Arquitectura-del-Proyecto)** - Estructura y organización del código
 - **[Base de Datos](Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
+- **[Diccionario de Datos](Diccionario-de-Datos)** - Identificadores y formatos de datos
 
 ### 🔌 API Reference
 - **[API Reference](API-Reference)** - Referencia general de la API REST
