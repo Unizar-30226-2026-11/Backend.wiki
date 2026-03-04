@@ -399,5 +399,5 @@ npx prisma generate
 
 ## Próximos Pasos
 
-- Aprende cómo usar esto en el código: [Desarrollo](Desarrollo)
-- Entiende la arquitectura: [Arquitectura del Proyecto](Arquitectura-del-Proyecto)
+- Aprende cómo usar esto en el código: [Desarrollo](03-Desarrollo)
+- Entiende la arquitectura: [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)

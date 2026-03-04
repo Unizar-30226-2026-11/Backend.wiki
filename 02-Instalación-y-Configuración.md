@@ -143,5 +143,5 @@ npm run lint
 
 ## Próximos Pasos
 
-- Lee sobre la [Arquitectura del Proyecto](Arquitectura-del-Proyecto)
-- Consulta la guía de [Desarrollo](Desarrollo)
+- Lee sobre la [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)
+- Consulta la guía de [Desarrollo](03-Desarrollo)

@@ -169,9 +169,9 @@ El proyecto implementa un sistema centralizado de manejo de errores:
 - **Migraciones**: Gestionadas por Prisma Migrate
 - **Cliente**: Generado automáticamente por Prisma
 
-Para más detalles, consulta [Base de Datos](Base-de-Datos).
+Para más detalles, consulta [Base de Datos](05-Base-de-Datos).
 
 ## Próximos Pasos
 
-- Aprende cómo desarrollar en el proyecto: [Desarrollo](Desarrollo)
-- Entiende la configuración de la base de datos: [Base de Datos](Base-de-Datos)
+- Aprende cómo desarrollar en el proyecto: [Desarrollo](03-Desarrollo)
+- Entiende la configuración de la base de datos: [Base de Datos](05-Base-de-Datos)

@@ -22,11 +22,11 @@ La API utiliza un sistema de validación estricto para los identificadores. Cada
 * **Solicitudes (Requests)**: `req_` (ej. *req_def456*)
 * **Códigos de Sala (Lobby)**: 4 a 6 caracteres alfanuméricos en mayúsculas (ej. *A1B2*)
 
-Para más detalles sobre reglas de validación y restricciones de formato, consulta el [Diccionario de Datos](Diccionario-de-Datos).
+Para más detalles sobre reglas de validación y restricciones de formato, consulta el [Diccionario de Datos](06-Diccionario-de-Datos).
 ## 📚 Módulos de la API
-* [Autenticación (Auth)](Auth-API)
-* [Usuarios (Users)](Users-API)
-* [Amigos (Friends)](Friends-API)
-* [Tienda (Shop)](Shop-API)
-* [Colecciones (Collections)](Collections-API)
-* [Salas (Lobbies)](Lobbies-API)
+* [Autenticación (Auth)](API-02-Auth)
+* [Usuarios (Users)](API-03-Users)
+* [Amigos (Friends)](API-04-Friends)
+* [Tienda (Shop)](API-05-Shop)
+* [Colecciones (Collections)](API-06-Collections)
+* [Salas (Lobbies)](API-07-Lobbies)

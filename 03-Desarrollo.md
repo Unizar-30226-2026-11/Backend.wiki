@@ -6,7 +6,7 @@ Esta guía proporciona información útil para desarrolladores que trabajen en e
 
 ### 1. Configuración Inicial
 
-Asegúrate de haber seguido la [Guía de Instalación](Instalación-y-Configuración).
+Asegúrate de haber seguido la [Guía de Instalación](02-Instalación-y-Configuración).
 
 ### 2. Crear una Rama
 
@@ -367,5 +367,5 @@ npx prisma migrate resolve --applied NOMBRE_MIGRACION
 
 ## Próximos Pasos
 
-- Consulta la [Arquitectura del Proyecto](Arquitectura-del-Proyecto) para entender mejor la estructura
-- Lee sobre [Base de Datos](Base-de-Datos) para trabajar con Prisma
+- Consulta la [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto) para entender mejor la estructura
+- Lee sobre [Base de Datos](05-Base-de-Datos) para trabajar con Prisma

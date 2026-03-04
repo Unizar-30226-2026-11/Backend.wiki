@@ -5,22 +5,22 @@
 ## 📚 Contenido de la Wiki
 
 ### 📖 Guías
-- **[Instalación y Configuración](Instalación-y-Configuración)** - Guía para configurar el entorno de desarrollo
-- **[Desarrollo](Desarrollo)** - Guía para desarrolladores
+- **[Instalación y Configuración](02-Instalación-y-Configuración)** - Guía para configurar el entorno de desarrollo
+- **[Desarrollo](03-Desarrollo)** - Guía para desarrolladores
 
 ### 🏗️ Arquitectura
-- **[Arquitectura del Proyecto](Arquitectura-del-Proyecto)** - Estructura y organización del código
-- **[Base de Datos](Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
-- **[Diccionario de Datos](Diccionario-de-Datos)** - Identificadores y formatos de datos
+- **[Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)** - Estructura y organización del código
+- **[Base de Datos](05-Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
+- **[Diccionario de Datos](06-Diccionario-de-Datos)** - Identificadores y formatos de datos
 
 ### 🔌 API Reference
-- **[API Reference](API-Reference)** - Referencia general de la API REST
-  - [🔐 Auth API](Auth-API) - Endpoints de autenticación
-  - [👤 Users API](Users-API) - Gestión de usuarios
-  - [👥 Friends API](Friends-API) - Sistema de amigos
-  - [🛒 Shop API](Shop-API) - Tienda del juego
-  - [📦 Collections API](Collections-API) - Colecciones y mazos
-  - [🎮 Lobbies API](Lobbies-API) - Salas de juego
+- **[API Reference](API-01-Reference)** - Referencia general de la API REST
+  - [🔐 Auth API](API-02-Auth) - Endpoints de autenticación
+  - [👤 Users API](API-03-Users) - Gestión de usuarios
+  - [👥 Friends API](API-04-Friends) - Sistema de amigos
+  - [🛒 Shop API](API-05-Shop) - Tienda del juego
+  - [📦 Collections API](API-06-Collections) - Colecciones y mazos
+  - [🎮 Lobbies API](API-07-Lobbies) - Salas de juego
 
 ## 🚀 Inicio Rápido
 
@@ -55,4 +55,4 @@ npm run dev
 
 ## 🤝 Contribuir
 
-Para contribuir al proyecto, consulta la sección de [Desarrollo](Desarrollo).
+Para contribuir al proyecto, consulta la sección de [Desarrollo](03-Desarrollo).
