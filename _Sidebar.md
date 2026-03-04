@@ -1,7 +1,7 @@
 ## 📚 Wiki del Backend
 
 ### 🏠 Inicio
-* [Home](01-Home)
+* [Home](Home)
 
 ### 📖 Guías
 * [Instalación y Configuración](02-Instalación-y-Configuración)
