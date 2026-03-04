@@ -4,11 +4,22 @@
 
 ## 📚 Contenido de la Wiki
 
-- **[Inicio](Home)** - Página principal de la wiki
+### 📖 Guías
 - **[Instalación y Configuración](Instalación-y-Configuración)** - Guía para configurar el entorno de desarrollo
-- **[Arquitectura del Proyecto](Arquitectura-del-Proyecto)** - Estructura y organización del código
 - **[Desarrollo](Desarrollo)** - Guía para desarrolladores
+
+### 🏗️ Arquitectura
+- **[Arquitectura del Proyecto](Arquitectura-del-Proyecto)** - Estructura y organización del código
 - **[Base de Datos](Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
+
+### 🔌 API Reference
+- **[API Reference](API-Reference)** - Referencia general de la API REST
+  - [🔐 Auth API](Auth-API) - Endpoints de autenticación
+  - [👤 Users API](Users-API) - Gestión de usuarios
+  - [👥 Friends API](Friends-API) - Sistema de amigos
+  - [🛒 Shop API](Shop-API) - Tienda del juego
+  - [📦 Collections API](Collections-API) - Colecciones y mazos
+  - [🎮 Lobbies API](Lobbies-API) - Salas de juego
 
 ## 🚀 Inicio Rápido
 
