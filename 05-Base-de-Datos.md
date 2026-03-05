@@ -12,6 +12,8 @@ Prisma es un ORM moderno que proporciona:
 - Prisma Studio para visualizar datos
 - Excelente experiencia de desarrollo
 
+Enlace al un esquema de la base de datos relacional en dbdiagram.io: https://dbdiagram.io/d/69a867c3a3f0aa31e1d2510d
+
 ### Archivos Principales
 
 - `prisma/schema.prisma` - Define el esquema de la base de datos
