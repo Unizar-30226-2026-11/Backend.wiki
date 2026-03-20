@@ -6,7 +6,7 @@ Este módulo centraliza la gestión del perfil, la economía y las pertenencias 
 
 ---
 
-## 📂 Perfil e Inventario
+## 📂 Perfil
 
 El sistema organiza los recursos del usuario en tres categorías lógicas para optimizar la consulta y el rendimiento:
 
@@ -14,7 +14,6 @@ El sistema organiza los recursos del usuario en tres categorías lógicas para o
 | --- | --- | --- |
 | `GET /api/users/profile` | **Perfil** | Datos básicos del usuario (username, email, stats). |
 | `GET /api/users/balance` | **Economía** | Saldo actual de **Coins** y **Gems**. |
-| `GET /api/users/inventory` | **Objetos** | Comodines y consumibles que no son cartas. |
 | `GET /api/users/cards` | **Colección** | Todas las cartas individuales que el usuario posee. |
 
 ### 🔍 Búsqueda de Usuarios
@@ -57,4 +56,4 @@ Para que un mazo sea válido, el sistema aplica una cadena de verificaciones ant
 * **400 Bad Request:** Falta el parámetro de búsqueda `q` o el cuerpo del mazo está mal formado.
 * **403 Forbidden:** Intento de usar cartas no poseídas en la colección.
 * **404 Not Found:** El perfil buscado o el `deckId` especificado no existen.
-* **500 Internal Server Error:** Error genérico al procesar la base de datos o el inventario.
+* **500 Internal Server Error:** Error genérico al procesar la base de datos.
