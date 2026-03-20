@@ -13,6 +13,9 @@
 - **[Base de Datos](05-Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
 - **[Diccionario de Datos](06-Diccionario-de-Datos)** - Identificadores y formatos de datos
 
+### 🎮 Game Core
+- **[Motor Dixit (DixitEngine)](Core-01-Dixit-Normal)** - Lógica del motor del juego Dixit
+
 ### 🔌 API Reference
 - **[API Reference](API-01-Reference)** - Referencia general de la API REST
   - [🔐 Auth API](API-02-Auth) - Endpoints de autenticación

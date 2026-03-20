@@ -12,6 +12,9 @@
 * [Base de Datos](05-Base-de-Datos)
 * [Diccionario de Datos](06-Diccionario-de-Datos)
 
+### 🎮 Game Core
+* [Motor Dixit (DixitEngine)](Core-01-Dixit-Normal)
+
 ### 🔌 API Reference
 * [API Reference](API-01-Reference)
 
