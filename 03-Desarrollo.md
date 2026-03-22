@@ -365,7 +365,19 @@ npx prisma migrate resolve --applied NOMBRE_MIGRACION
 - [TypeScript Handbook](https://www.typescriptlang.org/docs/)
 - [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices)
 
+## Integración Continua (CI/CD)
+
+Nuestro proyecto incluye validación automática mediante **GitHub Actions**. Cuando hagas push de tus cambios o crees un Pull Request:
+
+- Se ejecutan automáticamente los tests del motor del juego
+- Se valida la calidad del código
+- Los cambios en `src/core/engines/**` y `src/shared/types/**` activan los tests del motor
+- Solo se permite hacer merge si todos los tests pasan ✅
+
+Para conocer más detalles sobre el flujo de CI/CD, consulta la documentación sobre [GitHub Actions](CI_CD-01-Core).
+
 ## Próximos Pasos
 
 - Consulta la [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto) para entender mejor la estructura
 - Lee sobre [Base de Datos](05-Base-de-Datos) para trabajar con Prisma
+- Revisa la [Documentación de CI/CD](CI_CD-01-Core) para entender el flujo automatizado

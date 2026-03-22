@@ -11,6 +11,8 @@ En lugar de que cada jugador tenga una mano de cartas, todos miran **el mismo ta
     * **Caída (Fallo):** Si **nadie más** marcó esa carta, el jugador "se cae". Se queda fuera el resto de la ronda y no puede revelar ni puntuar más cartas.
 4. **Fin de Ronda:** La ronda termina cuando todos se han caído o todos han revelado sus cartas con éxito. Gana quien acumule más puntos al final de la partida.
 
+También se puede ver un vídeo tutorial en este vídeo: [STELLA DIXIT UNIVERSE 💭 Cómo se juega](https://youtu.be/ZfvCFG3HHDY).
+
 ---
 
 # Estrategia: Stella (`StellaStrategy`)

@@ -31,3 +31,6 @@
 * [🛒 Shop API](API-05-Shop)
 * [📦 Collections API](API-06-Collections)
 * [🎮 Lobbies API](API-07-Lobbies)
+
+### ⚙️ CI/CD - Github Actions
+* [Tests Core](CI_CD-01-Core)

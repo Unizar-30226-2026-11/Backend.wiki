@@ -31,6 +31,9 @@
   - [📦 Collections API](API-06-Collections) - Colecciones y mazos
   - [🎮 Lobbies API](API-07-Lobbies) - Salas de juego
 
+### ⚙️ CI/CD - Github Actions
+- **[Tests Core](CI_CD-01-Core)** - Integración continua y despliegue automático
+
 ## 🚀 Inicio Rápido
 
 ```bash
