@@ -13,7 +13,13 @@
 * [Diccionario de Datos](06-Diccionario-de-Datos)
 
 ### 🎮 Game Core
-* [Motor Dixit (DixitEngine)](Core-01-Dixit-Normal)
+* [Tipos y Arquitectura del Estado](Core-01-Types)
+* [Motor Principal (DixitEngine)](Core-02-Dixit-Engine)
+* [Patrón Strategy](Core-03-Strategy)
+* [Estrategia Dixit](Core-04-Dixit-Strategy)
+* [Estrategia Stella](Core-05-Stella-Strategy)
+* [Tests Dixit](Core-06-Dixit-Test)
+* [Tests Stella](Core-07-Stella-Test)
 
 ### 🔌 API Reference
 * [API Reference](API-01-Reference)

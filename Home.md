@@ -14,7 +14,13 @@
 - **[Diccionario de Datos](06-Diccionario-de-Datos)** - Identificadores y formatos de datos
 
 ### 🎮 Game Core
-- **[Motor Dixit (DixitEngine)](Core-01-Dixit-Normal)** - Lógica del motor del juego Dixit
+- **[Tipos y Arquitectura del Estado](Core-01-Types)** - Modelos de datos y arquitectura del estado del juego
+- **[Motor Principal (DixitEngine)](Core-02-Dixit-Engine)** - Cerebro central que gestiona las transiciones de estado
+- **[Patrón Strategy](Core-03-Strategy)** - Implementación del patrón Strategy para modos de juego
+- **[Estrategia Dixit](Core-04-Dixit-Strategy)** - Lógica específica del modo Dixit estándar
+- **[Estrategia Stella](Core-05-Stella-Strategy)** - Lógica específica de Stella: Dixit Universe
+- **[Tests Dixit](Core-06-Dixit-Test)** - Tests unitarios para la estrategia de Dixit estándar
+- **[Tests Stella](Core-07-Stella-Test)** - Tests unitarios para la estrategia de Stella
 
 ### 🔌 API Reference
 - **[API Reference](API-01-Reference)** - Referencia general de la API REST
