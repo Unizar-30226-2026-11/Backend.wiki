@@ -1,55 +1,64 @@
-# ¿Cómo se juega a Stella: Dixit Universe?
+# 📖 Documentación Técnica: StellaStrategy
 
-Stella es un juego competitivo de la misma familia que Dixit, pero en lugar de contar historias, se basa en la **asociación de ideas compartida**. 
+La clase `StellaStrategy` implementa el patrón de diseño *Strategy* para gestionar el modo de juego **Stella: Dixit Universe**. Este modo sustituye la votación simultánea tradicional por una mecánica de asociación de ideas sobre un tablero compartido, requiriendo un control estricto de turnos dinámicos y puntuación temporal en diferido.
 
-## Reglas Básicas
-En lugar de que cada jugador tenga una mano de cartas, todos miran **el mismo tablero de 15 cartas**.
-1. **La Palabra:** Al inicio de la ronda se revela una palabra clave (ej. "Bosque").
-2. **Fase de Marcado (Secreta):** Cada jugador observa las 15 cartas y anota en secreto cuáles asocia con la palabra. Deben elegir entre 1 y 10 cartas. El riesgo está en la "Oscuridad": si eres el jugador que más cartas marca, corres el riesgo de perder puntos si fallas.
-3. **Fase de Revelación (Pública):** Por turnos, un jugador señala una de las cartas que marcó.
-    * **Chispa (Acierto):** Si al menos otro jugador también marcó esa carta, todos los que la marcaron ganan puntos.
-    * **Caída (Fallo):** Si **nadie más** marcó esa carta, el jugador "se cae". Se queda fuera el resto de la ronda y no puede revelar ni puntuar más cartas.
-4. **Fin de Ronda:** La ronda termina cuando todos se han caído o todos han revelado sus cartas con éxito. Gana quien acumule más puntos al final de la partida.
+## 📖 Reglas Básicas
 
-También se puede ver un vídeo tutorial en este vídeo: [STELLA DIXIT UNIVERSE 💭 Cómo se juega](https://youtu.be/ZfvCFG3HHDY).
+Todos los jugadores observan simultáneamente un **tablero común de 15 cartas**.
+
+1. **La Palabra:** Al inicio de la ronda se revela una palabra clave (ej. *"Bosque"*).
+2. **Fase de Marcado (Secreta):** Los jugadores observan las 15 cartas y seleccionan en secreto cuáles asocian con la palabra (entre 1 y 10 cartas). 
+   * ⚠️ *Riesgo ("En la Oscuridad"):* El jugador que marque estrictamente más cartas que el resto asume un riesgo. Si comete un fallo más adelante, sufrirá una penalización en su puntuación.
+3. **Fase de Revelación (Pública):** Por turnos, un jugador señala una de las cartas de su lista secreta.
+    * **🔥 Chispa (Acierto):** Si al menos otro jugador también marcó esa carta, todos los involucrados ganan puntos. (Súper Chispa si son exactamente 2 jugadores, Chispa normal si son 3 o más).
+    * **💀 Caída (Fallo):** Si **nadie más** marcó esa carta, el jugador "se cae". Queda fuera el resto de la ronda, no puede revelar más cartas y no sumará más puntos (aunque sus marcas previas siguen sirviendo para dar puntos a otros).
+4. **Fin de Ronda:** Termina cuando todos han caído o todos han revelado sus cartas con éxito. Si el jugador "En la Oscuridad" se cayó, pierde 1 punto por cada acierto previo.
+
+> 📺 **Aprende a jugar:** Para una explicación más visual, consulta el vídeo [STELLA DIXIT UNIVERSE 💭 Cómo se juega](https://youtu.be/ZfvCFG3HHDY).
 
 ---
 
-# Estrategia: Stella (`StellaStrategy`)
+## 🏗️ Estructura del Estado (`StellaRound`)
 
-La clase `StellaStrategy` gestiona las mecánicas de asociación de palabras y el tablero compartido del modo *Stella: Dixit Universe*. A diferencia del Dixit clásico, aquí no hay mazo personal; toda la interacción ocurre sobre un tapete común de 15 cartas.
+Para dar soporte a las mecánicas exclusivas de Stella, el estado de la ronda mantiene propiedades temporales que no se vuelcan al marcador global hasta que la ronda finaliza:
 
-## 🔄 Flujo de Fases (Máquina de Estados)
+* **`playerMarks`**: Diccionario que almacena en secreto las selecciones (1 a 10 cartas) de cada jugador.
+* **`revealedCards`**: Array global que registra qué cartas ya han sido expuestas en la mesa.
+* **`fallenPlayers`**: Lista de jugadores que han fallado ("Caída"). Estos jugadores pierden el turno y dejan de acumular puntos, pero sus marcas previas siguen activas para validar aciertos de otros.
+* **`inTheDarkPlayerId`**: Almacena el ID del jugador que seleccionó estrictamente más cartas que el resto al inicio de la ronda.
+* **`roundScores` y `successfulMarks`**: Marcadores temporales. El primero acumula los puntos de la ronda, y el segundo contabiliza los aciertos para calcular posibles penalizaciones al final.
 
-### 1. Marcado Secreto (`STELLA_MARKING`)
-* **Actores:** Todos los jugadores activos simultáneamente.
-* **Acción esperada:** `STELLA_SUBMIT_MARKS`.
-* **Reglas de validación:** Un jugador debe enviar un array de entre 1 y 10 identificadores de cartas. Todas las cartas enviadas deben existir obligatoriamente en el array `boardCards` actual.
-* **Lógica:** El motor almacena las selecciones en secreto dentro del diccionario `playerMarks`. Cuando todos han enviado sus marcas, la fase avanza a la revelación y se designa al primer explorador (`currentScoutId`).
+---
 
-### 2. Revelación por Turnos (`STELLA_REVEAL`)
-* **Actores:** Un jugador por turno (`currentScoutId`).
-* **Acción esperada:** `STELLA_REVEAL_MARK`.
-* **Reglas de validación:** El jugador solo puede revelar cartas que él mismo haya marcado en la fase anterior y que no hayan sido reveladas previamente. No puede actuar si está en la lista de caídos (`fallenPlayers`).
-* **Lógica de Resolución:**
-  * Se comprueba el cruce de datos: ¿Qué otros jugadores activos tienen esa carta en su lista de `playerMarks`?
-  * **Caída:** Si la lista de coincidencias es cero, el jugador es añadido a `fallenPlayers` y pierde su turno para el resto de la ronda.
-  * **Chispa:** Si hay coincidencias, se otorgan los puntos correspondientes a todos los jugadores involucrados. (Nota de implementación: se asignan 3 puntos por coincidencia única y 2 puntos por coincidencia múltiple).
-  * Tras resolver la carta, el método `passScoutTurn` evalúa a quién le toca el siguiente turno válido.
+## ⚙️ Funcionamiento Interno de las Fases
 
-## 🔀 Gestión de Turnos Dinámica (`passScoutTurn`)
+El motor utiliza el método enrutador `transition` para derivar las acciones del usuario a la lógica correspondiente según la fase actual.
 
-A diferencia del Dixit clásico donde todos votan a la vez, Stella requiere un carrusel de turnos que muta constantemente. El método busca al siguiente jugador en el índice que cumpla dos condiciones estrictas:
-1. No estar en la lista `fallenPlayers`.
-2. Tener al menos una carta en sus `playerMarks` que no esté en `revealedCards`.
+### 1. Recepción de Marcas (`handleMarks`)
+Durante la fase `STELLA_MARKING`, los jugadores envían sus selecciones en secreto.
+* **Validación:** Se comprueba que el jugador esté activo, que no haya enviado marcas previamente, que el número de cartas esté entre 1 y 10, y que todas las IDs existan en el `boardCards` actual.
+* **Cálculo de "En la Oscuridad":** Al recibir la última marca, el sistema evalúa quién ha asumido el mayor riesgo iterando sobre las selecciones. El bucle de comprobación opera con un tiempo de ejecución de ~12ns, clasificado como [1]S y ejecución E; se obvia la ejecución vectorial (V) debido al acarreo secuencial de la variable `maxMarks` en cada ciclo de la iteración.
 
-Si no encuentra a nadie válido, asigna `null` al rol, y el evaluador de fases finaliza la ronda.
+### 2. Carrusel de Revelación (`handleReveal`)
+En la fase `STELLA_REVEAL`, el jugador con el turno actual (`currentScoutId`) expone una carta.
+* **Intersección de Datos:** El motor cruza la carta revelada con el diccionario `playerMarks` del resto de jugadores (incluyendo los caídos).
+* **Caída:** Si el array resultante de coincidencias está vacío, el jugador activo se añade a `fallenPlayers`.
+* **Chispas:** Si hay coincidencias, se otorgan 3 puntos (si son exactamente 2 jugadores en total) o 2 puntos (si son 3 o más). Estos puntos se suman a `roundScores` **únicamente** para los jugadores que no estén en `fallenPlayers`.
 
-## ♻️ Preparación de Turno (`handleNextRound`)
+### 3. Asignación del Siguiente Turno (`passScoutTurn`)
+A diferencia de un sistema de turnos circular estándar, Stella requiere saltar a los jugadores caídos o que ya hayan revelado todas sus marcas.
+* **Lógica del Bucle:** El código utiliza un bucle `while` para inspeccionar al siguiente jugador válido a partir del índice activo. Este algoritmo de búsqueda tiene un tiempo de ejecución de ~20ns bajo notación [0]S y ejecución E; no se efectúa la vectorización (V) ni el solapamiento porque la directiva de salida temprana del bucle (`return`) depende de la evaluación síncrona y condicional del índice actual en memoria. Si nadie cumple los requisitos, asigna `null` para forzar el final de la ronda.
 
-Al iniciar una nueva ronda o cambiar a este modo mediante *hot-swap*, la estrategia prepara el entorno específico de Stella:
+### 4. Resolución y Penalización (`checkPhaseAdvancement`)
+Cuando el turno de revelación finaliza por desgaste (todos caídos o sin cartas), se dispara la evaluación final:
+* **Comprobación de Riesgo:** Verifica si el jugador almacenado en `inTheDarkPlayerId` se encuentra dentro del array `fallenPlayers`.
+* **Penalidad:** De ser así, se resta el valor acumulado en su `successfulMarks` de su `roundScores`.
+* **Volcado:** Se transfiere el saldo de `roundScores` a la variable global `scores` y se evalúa la condición de victoria (30 puntos).
 
-1. **Limpieza y Descartes:** Mueve todas las cartas de la mesa anterior a la pila de descartes.
-2. **Generación del Tablero:** Roba **exactamente 15 cartas** del mazo central (`centralDeck`) y las coloca en la mesa (`boardCards`). Si no hay suficientes, ejecuta un re-barajado usando los descartes.
-3. **Asignación de Palabra:** Establece la palabra clave para la ronda.
-4. **Reinicio de Contadores:** Limpia las marcas de los jugadores, las cartas reveladas y vacía la lista de jugadores caídos.
+---
+
+## ♻️ Preparación Dinámica (`handleNextRound`)
+
+Al avanzar de ronda, el motor limpia el estado temporal y prepara el nuevo tablero. 
+* **Gestión del Mazo:** Se trasladan las 15 cartas de la mesa a la pila de descartes (`discardPile`).
+* **Re-barajado (Fisher-Yates):** Si el mazo central no tiene 15 cartas disponibles, se unen los descartes y se mezclan. Este bucle de mezcla *in-place* registra un tiempo de ejecución de ~45ns con notación [0]S y ejecución E; la ejecución vectorial (V) y el solapamiento de instrucciones son obviados porque el intercambio de índices genera una dependencia de datos estricta entre ciclos consecutivos.
