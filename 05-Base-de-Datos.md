@@ -1,27 +1,24 @@
-🗄️ Documentación de Datos
+# 🗄️ Documentación de Datos
 
-Este sistema utiliza una arquitectura híbrida para maximizar el rendimiento: PostgreSQL como almacenamiento persistente y Redis como capa de aceleración mediante caché.
-🚀 Estrategia de Caché (Redis + Pattern Cache-Aside)
+Este sistema utiliza una arquitectura híbrida para maximizar el rendimiento: **PostgreSQL** como almacenamiento persistente y **Redis** como capa de aceleración mediante caché.
 
-Para reducir la carga en PostgreSQL y mejorar los tiempos de respuesta, hemos implementado una capa de caché utilizando el patrón Cache-Aside (o Lazy Loading).
+## 🚀 Estrategia de Caché (Redis + Pattern Cache-Aside)
 
-Funcionamiento
+Para reducir la carga en PostgreSQL y mejorar los tiempos de respuesta, hemos implementado una capa de caché utilizando el patrón **Cache-Aside** (o Lazy Loading).
 
-    Lectura: El sistema busca primero el dato en Redis.
+### Funcionamiento
 
-        Cache Hit: Si existe, se devuelve inmediatamente (latencia < 1ms).
+1. **Lectura**: El sistema busca primero el dato en Redis.
+    - **Cache Hit**: Si existe, se devuelve inmediatamente (latencia < 1ms).
+    - **Cache Miss**: Si no existe, se consulta a PostgreSQL, se guarda el resultado en Redis con un tiempo de vida (TTL) y se devuelve al usuario.
+2. **Escritura e Invalida**: Cada vez que se actualiza o borra un dato en PostgreSQL, la entrada correspondiente en Redis es **invalidada** (borrada) para asegurar que el próximo lector obtenga datos frescos.
 
-        Cache Miss: Si no existe, se consulta a PostgreSQL, se guarda el resultado en Redis con un tiempo de vida (TTL) y se devuelve al usuario.
+### Implementación Técnica
 
-    Escritura e Invalida: Cada vez que se actualiza o borra un dato en PostgreSQL, la entrada correspondiente en Redis es invalidada (borrada) para asegurar que el próximo lector obtenga datos frescos.
+Las utilidades de caché se encuentran en `src/shared/utils/cache.utils.ts`.
 
-Implementación Técnica
-
-Las utilidades de caché se encuentran en src/shared/utils/cache.utils.ts.
-
-    TTL Estándar: 3600 segundos (1 hora).
-
-    TTL Colecciones: 86400 segundos (24 horas), debido a su baja frecuencia de cambio.
+- **TTL Estándar**: 3600 segundos (1 hora).
+- **TTL Colecciones**: 86400 segundos (24 horas), debido a su baja frecuencia de cambio.
 
 ## Prisma
 
