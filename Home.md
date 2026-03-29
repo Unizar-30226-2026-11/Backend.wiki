@@ -12,7 +12,7 @@
 - **[Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)** - Estructura y organización del código
 - **[Base de Datos](05-Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
 - **[Diccionario de Datos](06-Diccionario-de-Datos)** - Identificadores y formatos de datos
-
+- **[Sockets](Sockets-y-Services-relacionados)** - Sockets y servicios relacionados
 ### 🎮 Game Core
 - **[Tipos y Arquitectura del Estado](Core-01-Types)** - Modelos de datos y arquitectura del estado del juego
 - **[Motor Principal (DixitEngine)](Core-02-Dixit-Engine)** - Cerebro central que gestiona las transiciones de estado
