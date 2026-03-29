@@ -64,7 +64,7 @@ Los enumerados restringen los valores de una columna a un conjunto predefinido, 
 
 #### 👤 Entidad: `User`
 Es el núcleo del sistema. Almacena credenciales, progreso y balance económico.
-* **Campos clave**: `coins` (moneda), `exp_level` (nivel actual), `progress_level` (hito de campaña/desbloqueo).
+* **Campos clave**: `coins` (moneda), `exp_level` (nivel actual), `progress_level` (progreso dentro del nivel actual).
 * **Relaciones**: Posee cartas (`UserCard`), mazos (`Deck`), amigos (`Friendships`) y registros de partidas (`UserGameStats`).
 
 #### 🃏 Entidad: `Cards`
