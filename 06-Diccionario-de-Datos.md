@@ -23,6 +23,27 @@ Para mejorar la trazabilidad y evitar confusiones en los endpoints de la API, ut
 
 ---
 
+## 🚀 Estrategia de Caché (Redis)
+
+Utilizamos el patrón **Cache-Aside**. Debido a que los datos de las colecciones cambian con mucha menos frecuencia que los perfiles de usuario, aplicamos un **TTL extendido de 24 horas (86400s)**.
+
+### Nomenclatura de Claves en Redis
+
+| Recurso | Estructura de Clave | TTL | Servicio Responsable |
+| :--- | :--- | :--- | :--- |
+| **Perfil** | `cache:user:profile:u_{id}` | 1h | `UserService` |
+| **Economía** | `cache:user:economy:u_{id}` | 1h | `UserService` |
+| **Inventario** | `cache:user:cards:u_{id}` | 1h | `UserService` |
+| **Mazos Usuario** | `cache:user:decks:u_{id}` | 1h | `UserService` |
+| **Mazo Individual**| `cache:deck:d_{id}` | 1h | `UserService` |
+| **Amigos** | `cache:friends:confirmed:u_{id}` | 1h | `FriendService` |
+| **Pendientes** | `cache:friends:pending:u_{id}` | 1h | `FriendService` |
+| **Todas las Cols** | `cache:collections:all` | **24h** | `CollectionService` |
+| **Col. por ID** | `cache:collection:id:{id}` | **24h** | `CollectionService` |
+| **Cartas de Col.** | `cache:collection:cards:{id}` | **24h** | `CollectionService` |
+
+---
+
 ## 🏛️ Estructura Detallada de Entidades
 
 ### 1. Usuarios (`User`)
