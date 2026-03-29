@@ -1,6 +1,27 @@
-# Base de Datos
+🗄️ Documentación de Datos
 
-Este proyecto utiliza **PostgreSQL** como base de datos y **Prisma** como ORM (Object-Relational Mapping).
+Este sistema utiliza una arquitectura híbrida para maximizar el rendimiento: PostgreSQL como almacenamiento persistente y Redis como capa de aceleración mediante caché.
+🚀 Estrategia de Caché (Redis + Pattern Cache-Aside)
+
+Para reducir la carga en PostgreSQL y mejorar los tiempos de respuesta, hemos implementado una capa de caché utilizando el patrón Cache-Aside (o Lazy Loading).
+
+Funcionamiento
+
+    Lectura: El sistema busca primero el dato en Redis.
+
+        Cache Hit: Si existe, se devuelve inmediatamente (latencia < 1ms).
+
+        Cache Miss: Si no existe, se consulta a PostgreSQL, se guarda el resultado en Redis con un tiempo de vida (TTL) y se devuelve al usuario.
+
+    Escritura e Invalida: Cada vez que se actualiza o borra un dato en PostgreSQL, la entrada correspondiente en Redis es invalidada (borrada) para asegurar que el próximo lector obtenga datos frescos.
+
+Implementación Técnica
+
+Las utilidades de caché se encuentran en src/shared/utils/cache.utils.ts.
+
+    TTL Estándar: 3600 segundos (1 hora).
+
+    TTL Colecciones: 86400 segundos (24 horas), debido a su baja frecuencia de cambio.
 
 ## Prisma
 
