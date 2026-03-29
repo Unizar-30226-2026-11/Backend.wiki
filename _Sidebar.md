@@ -11,6 +11,7 @@
 * [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)
 * [Base de Datos](05-Base-de-Datos)
 * [Diccionario de Datos](06-Diccionario-de-Datos)
+* [Sockets](Sockets-y-Services-relacionados)
 
 ### 🎮 Game Core
 * [Tipos y Arquitectura del Estado](Core-01-Types)
