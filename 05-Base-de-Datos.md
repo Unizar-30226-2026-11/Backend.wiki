@@ -41,9 +41,10 @@ Prisma es un ORM moderno que proporciona:
 ### Visualización del Diagrama (ERD)
 🔗 **[Enlace a dbdiagram.io](https://dbdiagram.io/d/69a867c3a3f0aa31e1d2510d)**
 
+### Definición Técnica (`schema.prisma`)
+
 El archivo `prisma/schema.prisma` define la estructura de la base de datos:
 
-### Definición Técnica (`schema.prisma`)
 ```prisma
 generator client {
   provider = "prisma-client-js"
