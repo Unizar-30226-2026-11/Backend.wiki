@@ -36,12 +36,14 @@ Prisma es un ORM moderno que proporciona:
 - `generated/prisma/` - Cliente de Prisma generado automáticamente
 - `src/prismaClient.ts` - Instancia del cliente de Prisma
 
-## Esquema de Prisma
+## 📐 Esquema de Prisma
 
-Enlace al un esquema de la base de datos relacional en dbdiagram.io: https://dbdiagram.io/d/69a867c3a3f0aa31e1d2510d
+### Visualización del Diagrama (ERD)
+🔗 **[Enlace a dbdiagram.io](https://dbdiagram.io/d/69a867c3a3f0aa31e1d2510d)**
 
 El archivo `prisma/schema.prisma` define la estructura de la base de datos:
 
+### Definición Técnica (`schema.prisma`)
 ```prisma
 generator client {
   provider = "prisma-client-js"
