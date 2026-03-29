@@ -118,4 +118,5 @@ A diferencia de los IDs persistentes, los **Códigos de Sala** son volátiles y 
 2. **Atomicidad:** Todas las operaciones de intercambio (compra de cartas, fin de partida) se ejecutan bajo `prisma.$transaction`.
 3. **Consistencia de Caché:** Cualquier cambio en los atributos de este diccionario obliga a una llamada a `invalidateCache(key)` para asegurar que la capa de Redis no sirva datos obsoletos.
 
+
 > **Nota de Mantenimiento:** Este diccionario es la "Única Fuente de Verdad" para los desarrolladores de Frontend y Backend. Cualquier cambio en los prefijos o longitudes debe comunicarse inmediatamente al equipo.
