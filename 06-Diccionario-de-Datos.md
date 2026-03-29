@@ -10,18 +10,16 @@ Para mejorar la trazabilidad y evitar confusiones en los endpoints de la API, ut
 
 | Recurso | Prefijo | Ejemplo | Tabla Origen | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
-| **Usuario** | `u_` | `u_15` | `User` | Identificador único de cuenta de jugador. |
-| **Colección** | `col_` | `col_5` | `Collection` | Referencia a un set o expansión de cartas. |
-| **Carta (Definición)** | `c_` | `c_102` | `Cards` | ID de la carta base en el catálogo global. |
-| **Carta (Instancia)** | `uc_` | `uc_501` | `UserCard` | Una carta específica en el inventario de un usuario. |
-| **Mazo** | `d_` | `d_8` | `Deck` | Configuración de mazo guardada por el usuario. |
-| **Partida** | `g_` | `g_2024` | `Games_log` | Registro histórico de una partida finalizada. |
+| **Usuario** | `u_` | `u_42` | `User` | ID único de cuenta de jugador. |
+| **Colección** | `col_` | `col_5` | `Collection` | Set o expansión de cartas. |
+| **Carta** | `c_` | `c_102` | `Cards` | ID de una carta del catálogo (usado también en inventarios). |
+| **Mazo** | `d_` | `d_8` | `Deck` | Configuración de cartas guardada por el usuario. |
+| **Solicitud** | `req_` | `req_1_2` | `Friendships` | ID compuesto: `req_{id_emisor}_{id_receptor}`. |
 
-### ✅ Reglas de Validación de IDs
-Cualquier ID recibido por la API debe superar estas validaciones antes de tocar la lógica de negocio:
-* **Regex de Seguridad (`ID_SAFE_REGEX`):** `/^[a-zA-Z0-9_]+$/` (Solo alfanuméricos y guion bajo).
-* **Longitud:** Mínimo 3, máximo 30 caracteres.
-* **Transformación:** Los servicios deben extraer la parte numérica (ej. de `u_15` a `15`) para las consultas en base de datos.
+### ✅ Reglas de Validación
+* **Seguridad de Caracteres (`ID_SAFE_REGEX`):** `/^[a-zA-Z0-9_]+$/`.
+* **Manejo de Inventario:** Aunque internamente cada carta física tiene un `id_user_card`, la API comunica las posesiones usando el prefijo de carta genérica `c_` seguido de una `quantity` (cantidad), simplificando la vista para el frontend.
+* **ID Compuesto de Amistad:** Las solicitudes se gestionan uniendo los IDs numéricos (ej. `req_1_2`), permitiendo identificar la relación sin necesidad de una clave primaria simple adicional.
 
 ---
 
