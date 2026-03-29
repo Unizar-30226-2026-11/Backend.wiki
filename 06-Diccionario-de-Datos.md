@@ -44,27 +44,60 @@ Utilizamos el patrón **Cache-Aside**. Debido a que los datos de las colecciones
 
 ---
 
-## 🏛️ Estructura Detallada de Entidades
+## 📊 Estructura de Datos y Enumerados
 
-### 1. Usuarios (`User`)
-| Atributo | Tipo | Validación / Rango | Descripción |
-| :--- | :--- | :--- | :--- |
-| `username` | String | Unique, 3-20 chars | Nombre público del jugador. |
-| `email` | String | Unique, Formato Email | Correo electrónico de autenticación. |
-| `coins` | Int | $\ge 0$ | Balance de moneda virtual. |
-| `state` | Enum | `User_States` | Estado de presencia (CONNECTED, IN_GAME, etc). |
+Esta sección detalla la organización lógica de la base de datos, definiendo los dominios de valores permitidos y la responsabilidad de cada tabla.
 
-### 2. Cartas y Rarezas (`Cards`)
-Definimos la economía de cartas mediante el enumerado `Rarity`:
-* **COMMON**: Alta frecuencia de aparición.
-* **UNCOMMON / SPECIAL**: Probabilidad media.
-* **EPIC / LEGENDARY**: Baja frecuencia, alto valor en juego.
+### 1. Tipos Enumerados (Enums)
 
-### 3. Relaciones de Amistad (`Friendships`)
-Se rigen por el enumerado `Friendship_States`:
-* `PENDING`: Solicitud enviada, esperando respuesta del receptor.
-* `FRIEND`: Vínculo bidireccional activo.
-* `BLOCKED`: Relación restringida unilateralmente.
+Los enumerados restringen los valores de una columna a un conjunto predefinido, garantizando la integridad de los datos en toda la aplicación.
+
+| Enum | Valores | Descripción |
+| :--- | :--- | :--- |
+| **`User_States`** | `DISCONNECTED`, `CONNECTED`, `UNKNOWN`, `IN_GAME` | Gestiona la presencia social y disponibilidad para emparejamiento. |
+| **`Friendship_States`** | `PENDING`, `FRIEND`, `BLOCKED` | Define el ciclo de vida de una relación entre dos usuarios. |
+| **`Rarity`** | `COMMON`, `UNCOMMON`, `SPECIAL`, `EPIC`, `LEGENDARY` | Determina el valor, escasez y probabilidad de aparición de las cartas. |
+
+---
+
+### 2. Definición de Modelos (Tablas)
+
+#### 👤 Entidad: `User`
+Es el núcleo del sistema. Almacena credenciales, progreso y balance económico.
+* **Campos clave**: `coins` (moneda), `exp_level` (nivel actual), `progress_level` (hito de campaña/desbloqueo).
+* **Relaciones**: Posee cartas (`UserCard`), mazos (`Deck`), amigos (`Friendships`) y registros de partidas (`UserGameStats`).
+
+#### 🃏 Entidad: `Cards`
+Catálogo maestro de todas las cartas existentes en el juego.
+* **Campos clave**: `title` (nombre único), `rarity` (clasificación).
+* **Organización**: Cada carta pertenece obligatoriamente a una `Collection`.
+
+#### 📦 Entidad: `Collection`
+Agrupa cartas por sets o expansiones.
+* **Campos clave**: `releaseDate` (fecha de salida), `description` (lore o info del set).
+* **Lógica**: Se utiliza para filtrar el catálogo y gestionar desbloqueos masivos.
+
+#### 🎒 Entidad: `UserCard` (Inventario)
+Representa la propiedad de una carta. Es una tabla de intersección entre `User` y `Cards`.
+* **Propósito**: Permite que un usuario tenga múltiples copias de una misma carta genérica. Cada copia tiene su propio `id_user_card`.
+* **Optimización**: Incluye un `@@index([id_user])` para agilizar la carga del inventario.
+
+#### 🗃️ Entidad: `Deck` & `DeckCard`
+Gestiona la configuración de combate del jugador.
+* **`Deck`**: Cabecera del mazo (nombre y dueño).
+* **`DeckCard`**: Tabla intermedia que vincula el mazo con **instancias específicas** de `UserCard`.
+* **Regla**: Un mazo no contiene "cartas abstractas", sino cartas reales del inventario del usuario.
+
+#### 🤝 Entidad: `Friendships`
+Tabla de relación autorreferenciada para la red social.
+* **Estructura**: Usa una clave primaria compuesta `@@id([id_user_1, id_user_2])`.
+* **Roles**: `user_1` es el iniciador (Enviadas) y `user_2` es el receptor (Recibidas).
+
+#### 🎮 Entidad: `Games_log` & `UserGameStats`
+Historial persistente de la actividad competitiva.
+* **`Games_log`**: Datos globales de la sesión (duración, fecha).
+* **`UserGameStats`**: Datos granulares por participante. Almacena `points` (puntuación obtenida) y `place` (posición en el podio: 1º, 2º...).
+* **Estructura**: Clave compuesta `@@id([id_user, id_game])`.
 
 ---
 
