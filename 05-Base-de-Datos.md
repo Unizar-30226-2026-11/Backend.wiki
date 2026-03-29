@@ -9,7 +9,7 @@ Para reducir la carga en PostgreSQL y mejorar los tiempos de respuesta, hemos im
 ### Funcionamiento
 
 1. **Lectura**: El sistema busca primero el dato en Redis.
-    - **Cache Hit**: Si existe, se devuelve inmediatamente (latencia < 1ms).
+    - **Cache Hit**: Si existe, se devuelve inmediatamente (latencia < 5ms).
     - **Cache Miss**: Si no existe, se consulta a PostgreSQL, se guarda el resultado en Redis con un tiempo de vida (TTL) y se devuelve al usuario.
 2. **Escritura e Invalida**: Cada vez que se actualiza o borra un dato en PostgreSQL, la entrada correspondiente en Redis es **invalidada** (borrada) para asegurar que el próximo lector obtenga datos frescos.
 
