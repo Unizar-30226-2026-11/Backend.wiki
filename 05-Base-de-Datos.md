@@ -36,11 +36,6 @@ Prisma es un ORM moderno que proporciona:
 - `generated/prisma/` - Cliente de Prisma generado automáticamente
 - `src/prismaClient.ts` - Instancia del cliente de Prisma
 
-## 📐 Esquema de Prisma
-
-### Visualización del Diagrama (ERD)
-🔗 **[Enlace a dbdiagram.io](https://dbdiagram.io/d/69a867c3a3f0aa31e1d2510d)**
-
 ## 🔍 Herramientas de Introspección y Administración
 
 Para facilitar el desarrollo y la auditoría de datos, el proyecto cuenta con las siguientes herramientas integradas:
@@ -49,6 +44,12 @@ Para facilitar el desarrollo y la auditoría de datos, el proyecto cuenta con la
 Es nuestro panel de administración visual. Permite explorar las relaciones entre tablas y realizar ediciones rápidas sin escribir SQL.
 * **Comando:** `npx prisma studio`
 * **Acceso:** `http://localhost:5555`
+
+
+## 📐 Esquema de Prisma
+
+### Visualización del Diagrama (ERD)
+🔗 **[Enlace a dbdiagram.io](https://dbdiagram.io/d/69a867c3a3f0aa31e1d2510d)**
 
 ### Definición Técnica (`schema.prisma`)
 
