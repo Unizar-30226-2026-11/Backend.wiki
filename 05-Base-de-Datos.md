@@ -45,10 +45,8 @@ Prisma es un ORM moderno que proporciona:
 
 El archivo `prisma/schema.prisma` define la estructura de la base de datos:
 
-```prisma
-generator client {
-  provider = "prisma-client-js"
-  url      =  env("DATABASE_URL")
+```generator client {
+  provider = "prisma-client-js" 
 }
 
 datasource db {
