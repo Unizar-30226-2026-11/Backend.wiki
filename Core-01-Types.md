@@ -2,6 +2,9 @@
 
 Este documento describe la estructura de datos y el modelo de acciones utilizados para gestionar el estado del juego en el backend. El sistema soporta dos modos de juego (**Standard Dixit** y **Stella: Dixit Universe**) y está diseñado para integrarse con un motor basado en el **Patrón Strategy**.
 
+> [!NOTE]
+> Para más información de los atributos exactos de las estructuras y atributos de los datos del juego, consultad `/src/shared/types/game.types.ts`, está bastante comentado para determinar qué información te pasan los sockets algunas veces en el campo `data:`. La información enviada a través de ellos, es tratada para eliminar datos que el frontend no tiene que conocer (como cartas de los demás jugadores).
+
 ## 🏗️ Visión General de la Arquitectura
 
 El motor de juego utiliza un enfoque basado en eventos (similar a Redux o a la arquitectura CQRS). El estado global (`GameState`) se actualiza procesando acciones (`GameAction`) a través de estrategias específicas de cada modo de juego.
