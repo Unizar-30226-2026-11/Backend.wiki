@@ -156,7 +156,16 @@ socket.emit('client:lobby:leave');
 
 ### `client:lobby:start`
 El host solicita iniciar la partida.
-**Payload:** _(ninguno)_
+**Payload:** 
+```ts
+{
+  useDynamicPool?: boolean;
+}
+```
+Si "useDynamicPool" es *True*, el sistema generará un pool dinámico según el número de participantes, teniendo en cuenta las cartas de los mazos aportados por los usuarios (RF-16.1). Si es *False*, se utilizará un pool de cartas (mazo central) de juego predefinido por colección. 
+De momento eligirá entre 3 pools de 84 cartas predefinidos en "src/shared/constants/decs.ts".
+
+---
 
 **Validaciones:**
 - Solo el `hostId` del lobby puede emitirlo
