@@ -7,7 +7,6 @@
 ### 📖 Guías
 - **[Instalación y Configuración](02-Instalación-y-Configuración)** - Guía para configurar el entorno de desarrollo
 - **[Desarrollo](03-Desarrollo)** - Guía para desarrolladores
-- **[Integración de los Sockets](Guía de Integración WebSocket — Frontend)** - Guía para el frontend
 
 ### 🏗️ Arquitectura
 - **[Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)** - Estructura y organización del código
