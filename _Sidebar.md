@@ -6,6 +6,7 @@
 ### 📖 Guías
 * [Instalación y Configuración](02-Instalación-y-Configuración)
 * [Desarrollo](03-Desarrollo)
+* [Sync de Cartas y Assets](07-Sync-de-Cartas-y-Assets)
 
 ### 🏗️ Arquitectura
 * [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)

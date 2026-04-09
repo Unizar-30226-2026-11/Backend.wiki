@@ -7,6 +7,7 @@
 ### 📖 Guías
 - **[Instalación y Configuración](02-Instalación-y-Configuración)** - Guía para configurar el entorno de desarrollo
 - **[Desarrollo](03-Desarrollo)** - Guía para desarrolladores
+- **[Sync de Cartas y Assets](07-Sync-de-Cartas-y-Assets)** - Script para subir imágenes de cartas y sincronizar DB/Storage
 
 ### 🏗️ Arquitectura
 - **[Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)** - Estructura y organización del código
