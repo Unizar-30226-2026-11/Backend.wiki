@@ -12,7 +12,7 @@
 * [Base de Datos](05-Base-de-Datos)
 * [Diccionario de Datos](06-Diccionario-de-Datos)
 * [Sockets](Sockets-y-Services-relacionados)
-* [Integración de los sockets Frontend](Guía de Integración WebSocket — Frontend)
+* [Integración de los sockets Frontend](Guía-de-Integración-WebSocket)
 
 ### 🎮 Game Core
 * [Tipos y Arquitectura del Estado](Core-01-Types)
