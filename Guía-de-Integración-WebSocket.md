@@ -590,9 +590,12 @@ socket.emit('client:game:end', { lobbyCode: 'ABCD' });
 
 Pese a que el evento `client:game:end` otorgue el poder al frontend de finalizar la partida en cualquier momento, la partida se finaliza automáticamente si se llegua al final de ella. Esto es, mediante el siguiente flujo:
 
+
+```
 (Frontend) -- `client:game:action` --> (game.handler) --- handleAction() --> (game.service) -- transition() --> (engine)
 
 (Frontend) <-- `server:game:ended` --- (game.handler) <-- finalizeGame() -- (game.service) <-- newState(END) -- (engine)
+```
 
 Por ende, lo que queda de apartado corresponde a lo que ocurre cuando termina la partida independientemente si se acaba por su flujo natural, o por orden del frontend.
 
