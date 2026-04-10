@@ -111,7 +111,21 @@ socket.on('connect', () => {
 });
 ```
 
-**Respuesta del servidor** → `server:lobby:state_updated` a toda la sala:
+**Respuesta del servidor**
+
+ → 1.`server:lobby:player_joined` a toda la sala:
+ 
+```ts
+// server:lobby:player_joined
+{
+user: socket.user?.username,
+message: `${socket.user?.username} se ha unido a la sala.`,
+      
+}
+```
+
+→ 2.`server:lobby:state_updated` a toda la sala:
+
 
 ```ts
 // server:lobby:state_updated
