@@ -566,7 +566,29 @@ socket.on('server:chat:message_received', ({ username, text, timestamp }) => {
 
 ## 6. Reconexión y Sesión
 
-El backend **nunca borra Redis al desconectarse**. Un F5 o pérdida de red no destruye la sesión. Al reconectarse con el mismo `wsToken` (mientras no haya expirado), el servidor restaura el estado automáticamente.
+El backend saca al usuario del lobby al desconectarse y comunica la desconezión mediante `server:lobby:player_left´. Acto seguido, emite el nuevo estado sin el jugador en la partida (`server:lobby:state_updated`).
+
+### Desconexión a lobby — `server:lobby:player_left`
+
+```ts
+{ //server:lobby:player_left
+  user: socket.user?.username,
+  "message": `${socket.user?.username} se ha desconectado de la sala.`
+}
+```
+
+Tras la reconexión, con el mismo `wsToken` (mientras no haya expirado), el servidor informa de la reconexión del jugador mediante `server:lobby:player_reconnected`al resto de jugadores, informa al jugador reconectado del estado restaurado (`server:session:recovered`) e informa al resto de jugadores del nuevo estado tras la reconexión mediante `server:lobby:state_updated`.
+
+### Reconexión a lobby — `server:lobby:player_reconnected`
+
+```ts
+{ //server:lobby:player_reconnected
+  user: socket.user?.username,
+  "message": `${socket.user?.username} se ha reconectado a la sala.`
+}
+```
+
+
 
 ### Reconexión a partida en curso — `server:session:recovered`
 
