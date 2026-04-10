@@ -575,7 +575,7 @@ socket.on('server:game:deck_reshuffled', () => {
 
 ### 4.9 Fin de Partida — `client:game:end` / `server:game:ended` / `server:economy:wallet_updated`
 
-Cuando la partida llega a su fin (la fase pasa a `FINISHED`), el frontend debe enviar el evento de cierre para que el servidor calcule el ranking y reparta las monedas.
+Cuando la partida llega a su fin (la fase pasa a `FINISHED`), el propio backend se encarga de finalizar la partida, no obstante (y de momento), la partida también puede ser finalizada desde el frontend mediante el evento de cierre `client:game:end` para que el servidor calcule el ranking y reparta las monedas.
 
 #### Emitir cierre de partida
 
@@ -586,6 +586,15 @@ socket.emit('client:game:end', { lobbyCode: 'ABCD' });
 
 > [!IMPORTANT]
 > Solo es necesario que **un jugador** (generalmente el host, o el que detecte `phase === 'FINISHED'`) emita este evento. El servidor aplica la lógica una única vez.
+
+
+Pese a que el evento `client:game:end` otorgue el poder al frontend de finalizar la partida en cualquier momento, la partida se finaliza automáticamente si se llegua al final de ella. Esto es, mediante el siguiente flujo:
+
+(Frontend) -- `client:game:action` --> (game.handler) --- handleAction() --> (game.service) -- transition() --> (engine)
+
+(Frontend) <-- `server:game:ended` --- (game.handler) <-- finalizeGame() -- (game.service) <-- newState(END) -- (engine)
+
+Por ende, lo que queda de apartado corresponde a lo que ocurre cuando termina la partida independientemente si se acaba por su flujo natural, o por orden del frontend.
 
 #### Resultado global — `server:game:ended` (a toda la sala)
 
