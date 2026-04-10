@@ -161,7 +161,24 @@ Para abandonar voluntariamente la sala (el usuario pulsa "Salir"):
 socket.emit('client:lobby:leave');
 ```
 
-No tiene payload. El servidor actualiza Redis y avisa al resto mediante `server:lobby:state_updated`.
+No tiene payload. El servidor actualiza Redis y avisa al resto de la sala mediante: 
+
+
+**Respuesta del servidor**
+
+ → 1.`server:lobby:player_left` a toda la sala:
+ 
+```ts
+// server:lobby:player_left
+{
+user: socket.user?.username,
+message: `${socket.user?.username} ha abandonado la sala.`,
+      
+}
+```
+
+→ 2.`server:lobby:state_updated` a toda la sala (estructura del mensaje explicada en 3.2)
+
 
 ---
 
