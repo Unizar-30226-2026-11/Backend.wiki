@@ -28,9 +28,10 @@ Se han integrado capacidades de gestión de identidad y personalización para pe
 
 ### 🟢 Estados de Presencia
 El sistema gestiona la visibilidad social del jugador mediante cuatro estados estándar:
-* **ONLINE:** Estado por defecto al conectar. El usuario es totalmente visible para sus amigos.
-* **AWAY / BUSY:** Estados informativos para indicar que el usuario no está disponible para interactuar.
-* **INVISIBLE:** El usuario aparece como **Desconectado**. Permite jugar de forma privada sin notificar entradas en sesión o cambios de actividad.
+* **CONNECTED:** Estado por defecto al conectar. El usuario es totalmente visible para sus amigos.
+* **DISCONNECTED:** Estados informativos para indicar que el usuario no está disponible para interactuar.
+* **UNKNOWN:** El usuario aparece como **Desconectado**. Permite jugar de forma privada sin notificar entradas en sesión o cambios de actividad.
+* **IN_GAME:** El usuario aparece para sus amigos que está jugando a una partida.
 
 ---
 
