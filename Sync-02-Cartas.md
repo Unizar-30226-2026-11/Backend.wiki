@@ -1,5 +1,11 @@
 # Sync de Cartas y Assets
 
+## Navegación del sistema de sync
+
+- [Sync General](Sync-01-General)
+- [Sync de Cartas](Sync-02-Cartas)
+- [Sync de Tableros](Sync-03-Tableros)
+
 Esta guía describe el script que recorre un directorio local de imágenes, infiere metadatos de cartas, sube assets al bucket `game-assets` y sincroniza la base de datos.
 
 ## Descripción General

@@ -6,7 +6,6 @@
 ### 📖 Guías
 * [Instalación y Configuración](02-Instalación-y-Configuración)
 * [Desarrollo](03-Desarrollo)
-* [Sync de Cartas y Assets](07-Sync-de-Cartas-y-Assets)
 
 ### 🏗️ Arquitectura
 * [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)
@@ -39,6 +38,11 @@
 * [🛒 Shop API](API-05-Shop)
 * [📦 Collections API](API-06-Collections)
 * [🎮 Lobbies API](API-07-Lobbies)
+
+### 🔄 Sistema de Sync
+* [Sync - General](Sync-01-General)
+* [Sync - Cartas](Sync-02-Cartas)
+* [Sync - Tableros](Sync-03-Tableros)
 
 ### ⚙️ CI/CD - Github Actions
 * [Tests Core](CI_CD-01-Core)

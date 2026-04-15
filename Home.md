@@ -7,7 +7,6 @@
 ### 📖 Guías
 - **[Instalación y Configuración](02-Instalación-y-Configuración)** - Guía para configurar el entorno de desarrollo
 - **[Desarrollo](03-Desarrollo)** - Guía para desarrolladores
-- **[Sync de Cartas y Assets](07-Sync-de-Cartas-y-Assets)** - Script para subir imágenes de cartas y sincronizar DB/Storage
 
 ### 🏗️ Arquitectura
 - **[Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)** - Estructura y organización del código
@@ -31,6 +30,12 @@
   - [🛒 Shop API](API-05-Shop) - Tienda del juego
   - [📦 Collections API](API-06-Collections) - Colecciones y mazos
   - [🎮 Lobbies API](API-07-Lobbies) - Salas de juego
+
+
+### 🔄 Sistema de Sync
+- **[Sync General](Sync-01-General)** - Orquestador para ejecutar todos los scripts `sync-*`
+- **[Sync de Cartas](Sync-02-Cartas)** - Subida de cartas y sincronización DB/Storage
+- **[Sync de Tableros](Sync-03-Tableros)** - Sincronización de boards en DB/Storage
 
 ### ⚙️ CI/CD - Github Actions
 - **[Tests Core](CI_CD-01-Core)** - Integración continua y despliegue automático
