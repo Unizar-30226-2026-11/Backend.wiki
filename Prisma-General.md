@@ -78,6 +78,44 @@ await prisma.$transaction(async (tx) => {
 
 ---
 
+## ✅ Buenas Prácticas y Rendimiento
+
+1. **Optimización de Consultas (`select`):** Intenta no utilizar `include` ni traigas tablas enteras si solo necesitas leer un par de campos. Usa `select` para reducir drásticamente el consumo de memoria RAM y el tiempo de respuesta.
+   ```typescript
+   // ❌ Mal: Trae todo el objeto de usuario (contraseña, email, etc.)
+   const user = await prisma.user.findUnique({ where: { id_user: 1 } });
+   
+   // ✅ Bien: Solo extrae el balance económico
+   const userCoins = await prisma.user.findUnique({
+     where: { id_user: 1 },
+     select: { coins: true }
+   });
+   ```
+
+2. **Paginación Obligatoria:** Cuando consultes el historial de compras, registros de partidas o el catálogo completo de cartas, utiliza límites (`take`) para evitar colapsar la memoria del servidor.
+   ```typescript
+   const history = await prisma.purchaseHistory.findMany({
+     where: { id_user: userId },
+     orderBy: { purchased_at: 'desc' },
+     take: 25 // Límite estricto de elementos devueltos
+   });
+   ```
+
+3. **Manejo Tipado de Errores:** Se recomienda evitar usar bloques `catch` genéricos. Utiliza la clase de error nativa de Prisma para identificar la causa exacta del fallo (por ejemplo, el código `P2002` indica que se violó una restricción `@unique`).
+   ```typescript
+   import { Prisma } from '@prisma/client';
+
+   try {
+     // Intento de creación...
+   } catch (error) {
+     if (error instanceof Prisma.PrismaClientKnownRequestError) {
+       if (error.code === 'P2002') {
+         throw { status: 409, message: 'El nombre de usuario o email ya está en uso.' };
+       }
+     }
+     throw error;
+   }
+   ```
 
 ## 🔗 Enlaces Útiles
 * [Documentación Oficial de Prisma](https://www.prisma.io/docs/)
