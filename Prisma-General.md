@@ -24,16 +24,17 @@ En desarrollo, ejecuta el siguiente comando para generar el archivo SQL y aplica
 
 ```bash
 npx prisma migrate dev --name descripcion_del_cambio
+```
 
 ### 3. Regenerar el Cliente y Poblar Datos (Seed)
 Si los tipos de TypeScript no se actualizan automáticamente o necesitas cargar la información base de nuestro catálogo (cartas, colecciones, tableros), utiliza estos comandos simples:
 
 Para actualizar el cliente de Prisma generado:
-\`\`\`bash
+```bash
 npx prisma generate
-\`\`\`
+```
 
 Para poblar la base de datos con los datos iniciales de prueba (seed):
-\`\`\`bash
+```bash
 npx prisma db seed
-\`\`\`
+```
