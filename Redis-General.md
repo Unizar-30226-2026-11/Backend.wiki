@@ -21,20 +21,20 @@ Para evitar duplicar código en todos los servicios, hemos centralizado esta ló
 ### Envoltorio `getCachedData`
 Cualquier consulta que requiera caché se envuelve en esta función, pasándole la clave de Redis, el TTL y el callback a ejecutar en caso de *Cache Miss*:
 
-\`\`\`typescript
+\\\typescript
 // Ejemplo de uso en FriendService
 return getCachedData(`cache:friends:confirmed:u_${userId}`, TTL.ONE_HOUR, async () => {
   return await prisma.friendships.findMany({ ... });
 });
-\`\`\`
+\\\
 
 ### Invalidador `invalidateCache`
 Se utiliza inmediatamente después de transacciones de escritura (Create, Update, Delete) para limpiar el estado obsoleto:
 
-\`\`\`typescript
+\\\typescript
 await prisma.friendships.update({ ... });
 await invalidateCache(`cache:friends:confirmed:u_${userId}`);
-\`\`\`
+\\\
 
 ---
 
@@ -58,7 +58,7 @@ Para resolver esto sin invalidar y recalcular toda la tienda constantemente, uti
 2. Se realiza una consulta relámpago a PostgreSQL para comprobar *únicamente* las transacciones de las últimas horas.
 3. Se inyecta la información en tiempo real (por ejemplo, el flag `isPurchased: true`) en el objeto recuperado de Redis antes de enviarlo al frontend.
 
-\`\`\`typescript
+\\\typescript
 // Lógica extraída de ShopService
 const cachedShop = await ShopRedisRepository.getDailyShop(userId);
 
@@ -72,5 +72,5 @@ if (cachedShop) {
     }
   };
 }
-\`\`\`
+\\\
 > **Nota de Arquitectura:** Esta técnica nos permite mantener la velocidad brutal de Redis y, al mismo tiempo, cerrar por completo la puerta a vulnerabilidades de desincronización en la economía del juego.
