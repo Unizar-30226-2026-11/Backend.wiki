@@ -38,3 +38,47 @@ Para poblar la base de datos con los datos iniciales de prueba (seed):
 ```bash
 npx prisma db seed
 ```
+## 🛠️ Operaciones Comunes (CRUD)
+
+### Lectura con Relaciones (Include)
+Para obtener un usuario junto con su inventario completo en una sola consulta, utilizamos `include`:
+
+```typescript
+const user = await prisma.user.findUnique({
+  where: { id_user: 1 },
+  include: { 
+    my_cards: true, 
+    my_boards: true 
+  }
+});
+```
+
+### Transacciones Atómicas (`$transaction`)
+**Vital para la economía y la integridad de los datos.** Asegura que si una parte de la operación falla, se revierta todo el bloque (evitando, por ejemplo, que se cobre dinero pero no se entregue el artículo).
+
+```typescript
+await prisma.$transaction(async (tx) => {
+  // 1. Descontar monedas
+  await tx.user.update({
+    where: { id_user: userId },
+    data: { coins: { decrement: price } }
+  });
+
+  // 2. Añadir cartas al inventario
+  await tx.userCard.createMany({
+    data: cardsArray.map(id => ({ id_user: userId, id_card: id }))
+  });
+
+  // 3. Registrar en el historial de compras
+  await tx.purchaseHistory.create({
+    data: { id_user: userId, purchase_type: 'CARD_PACK', coins_spent: price }
+  });
+});
+```
+
+---
+
+
+## 🔗 Enlaces Útiles
+* [Documentación Oficial de Prisma](https://www.prisma.io/docs/)
+* [Prisma Client API Reference](https://www.prisma.io/docs/reference/api-reference/prisma-client-reference)
