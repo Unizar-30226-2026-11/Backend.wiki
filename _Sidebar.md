@@ -10,8 +10,13 @@
 
 ### 🏗️ Arquitectura
 * [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)
-* [Base de Datos](05-Base-de-Datos)
-* [Diccionario de Datos](06-Diccionario-de-Datos)
+* [1. Base de Datos general](Base-de-Datos-General)
+  * [1.1 Prisma](Prisma-General)
+  * [1.2 Redis](Redis-General)
+  * [1.3 Estrategia de Caché](Estrategia-de-Cache)
+* [2. Diccionario de Datos](Diccionario-de-Datos)
+  * [2.1 Prisma](Prisma-Diccionario)
+  * [2.2 Redis](Redis-Diccionario)
 * [Sockets](Sockets-y-Services-relacionados)
 * [Integración de los sockets Frontend](Guía-de-Integración-WebSocket)
 
