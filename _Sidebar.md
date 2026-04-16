@@ -20,7 +20,8 @@
 
 ### Sockets🔌
 * [Resumen de integración de los sockets](Guía-de-Integración-WebSocket)
-* [Conexión, Autenticación, Reconexión y Sesión](Conexión,-Autenticación,-Reconexión-y-Sesión)
+  * [Conexión, Autenticación, Reconexión y Sesión](Conexión,-Autenticación,-Reconexión-y-Sesión)
+  * [Guía del Lobby](Lobby-Sockets)
 
 ### 🎮 Game Core
 * [Tipos y Arquitectura del Estado](Core-01-Types)
