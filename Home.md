@@ -22,6 +22,12 @@
 - **[Tests Dixit](Core-06-Dixit-Test)** - Tests unitarios para la estrategia de Dixit estándar
 - **[Tests Stella](Core-07-Stella-Test)** - Tests unitarios para la estrategia de Stella
 
+### Sockets🔌
+* [Resumen de integración de los sockets](Guía-de-Integración-WebSocket)
+  * [Conexión, Autenticación, Reconexión y Sesión](Conexión,-Autenticación,-Reconexión-y-Sesión)
+  * [Guía del Lobby](Lobby-Sockets)
+  * [Guía de la partida](Sockets-Partida)
+
 ### 🔌 API Reference
 - **[API Reference](API-01-Reference)** - Referencia general de la API REST
   - [🔐 Auth API](API-02-Auth) - Endpoints de autenticación
