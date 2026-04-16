@@ -16,8 +16,11 @@
 * [2. Diccionario de Datos](Diccionario-de-Datos)
   * [2.1 Prisma](Prisma-Diccionario)
   * [2.2 Redis](Redis-Diccionario)
-* [Sockets](Sockets-y-Services-relacionados)
-* [Integración de los sockets Frontend](Guía-de-Integración-WebSocket)
+
+
+### Sockets🔌
+* [Resumen de integración de los sockets](Guía-de-Integración-WebSocket)
+* [Conexión, Autenticación, Reconexión y Sesión](Conexión,-Autenticación,-Reconexión-y-Sesión)
 
 ### 🎮 Game Core
 * [Tipos y Arquitectura del Estado](Core-01-Types)
