@@ -26,19 +26,22 @@ Es la entidad más compleja. Almacena el estado completo de una partida en curso
 | Campo | Tipo | Notas de Estructura |
 | :--- | :--- | :--- |
 | lobbyCode | String | **ID Único**. Vincula el estado a una sala específica. |
-| mode | String | Motor de juego activo. |
-| phase | String | Fase actual (STORYTELLING, VOTING, SCORING, etc.). |
-| players | String[] | Orden de turno de los jugadores. |
-| scores | String | **JSON**: Record<string, number>. Puntos acumulados. |
-| hands | String | **JSON**: Record<string, number[]>. Cartas de cada jugador. |
-| centralDeck | String | **JSON**: number[]. Cartas restantes en el mazo. |
-| discardPile | String | **JSON**: number[]. Cartas ya jugadas. |
-| isStarActive | Boolean | Indica si el Power-up de la estrella está en pantalla. |
-| starExpiresAt | Number | Timestamp de cuándo desaparece la estrella. |
-| boardRegistry | String | **JSON**: Registro de visitas a casillas especiales. |
-| isMinigameActive | Boolean | Bloqueo de partida por conflicto/duelo activo. |
-| activeConflict | String | **JSON**: Datos de los duelistas y tipo de juego. |
-| activeBoardId | Number | ID del tablero visual que se está utilizando. |
+| mode | String | Modo de juego activo (STANDARD o STELLA). |
+| phase | String | Fase actual (ej. STORYTELLING, VOTING, SCORING, FINISHED). |
+| status | String | Estado general del flujo de la partida. |
+| players | String[] | Lista de IDs de los jugadores activos. |
+| disconnectedPlayers | String[] | Lista de IDs de jugadores que han perdido la conexión temporalmente. |
+| scores | String | **JSON:** Record<string, number>. Puntos acumulados de cada jugador. |
+| hands | String | **JSON:** Record<string, number[]>. IDs de las cartas en la mano de cada jugador. |
+| centralDeck | String | **JSON:** number[]. IDs de las cartas restantes por robar. |
+| discardPile | String | **JSON:** number[]. IDs de las cartas ya jugadas/descartadas. |
+| currentRound | String | **JSON:** Datos de la ronda activa (StandardRound o StellaRound). |
+| isStarActive | Boolean | Indica si el Power-up de la estrella fugaz está en pantalla. |
+| starExpiresAt | Number | Timestamp (milisegundos) de cuándo desaparece la estrella. |
+| boardRegistry | String | **JSON:** Record<SquareID, PlayerID[]>. Registro de qué jugadores han pisado qué casillas especiales. |
+| isMinigameActive | Boolean | Bloqueo que indica si hay un conflicto/duelo activo en el tablero. |
+| activeConflict | String | **JSON:** { player1, player2, isDuel }. Datos de los jugadores enfrentados en el minijuego. |
+| activeBoardId | Number | ID numérico del tablero visual que se está utilizando en la partida. |
 
 ---
 
