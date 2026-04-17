@@ -25,7 +25,7 @@ El corazón del juego. Almacena la puntuación, las manos de los jugadores, el m
 Almacenamiento efímero. Guarda el "escaparate" generado aleatoriamente para cada usuario.
 * **Uso clave:** Utiliza la función expire(ttl) de Redis para autodestruirse exactamente a la medianoche UTC.
 
-### 4. Sesiones de Usuario (/user-session.schema.ts/)
+### 4. Sesiones de Usuario (user-session.schema.ts)
 Un mapa rápido para saber en qué sala se encuentra un jugador actualmente.
 * **Uso clave:** Si un usuario pierde la conexión por un microcorte y vuelve a entrar, el servidor consulta esta tabla para reconectarlo inmediatamente a su lobbyCode activo.
 
@@ -33,12 +33,12 @@ Un mapa rápido para saber en qué sala se encuentra un jugador actualmente.
 
 ## 💧 Patrón de Hidratación / Deshidratación
 
-Redis-OM es potente, pero tiene limitaciones con estructuras de datos dinámicas muy anidadas, como los diccionarios de TypeScript (/Record<string, number>/) que usamos para las puntuaciones o las manos de los jugadores.
+Redis-OM es potente, pero tiene limitaciones con estructuras de datos dinámicas muy anidadas, como los diccionarios de TypeScript (Record<string, number>) que usamos para las puntuaciones o las manos de los jugadores.
 
-Para evitar errores de validación, hemos implementado un patrón de **Serialización Segura** en la capa de los Repositorios (ej. /GameRedisRepository/):
+Para evitar errores de validación, hemos implementado un patrón de **Serialización Segura** en la capa de los Repositorios (ej. GameRedisRepository):
 
-1. **Deshidratación (Guardar):** Antes de enviar el objeto a Redis, convertimos los campos complejos a un /string/ utilizando /JSON.stringify()/.
-2. **Hidratación (Leer):** Al recuperar el objeto de Redis, aplicamos /JSON.parse()/ con verificaciones de seguridad (fallbacks) para devolver el estado original al motor del juego.
+1. **Deshidratación (Guardar):** Antes de enviar el objeto a Redis, convertimos los campos complejos a un string utilizando JSON.stringify().
+2. **Hidratación (Leer):** Al recuperar el objeto de Redis, aplicamos JSON.parse() con verificaciones de seguridad (fallbacks) para devolver el estado original al motor del juego.
 
 ```typescript
 // Ejemplo extraído de GameRedisRepository.ts
