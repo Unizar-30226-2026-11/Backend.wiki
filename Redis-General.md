@@ -59,3 +59,37 @@ async getGame(lobbyCode: string): Promise<GameState | null> {
     scores: JSON.parse((data.scores as string) || '{}'),
   } as unknown as GameState;
 }
+
+## 🔍 Índices de Búsqueda (initRedisIndices)
+
+Para que los repositorios puedan hacer consultas con el método .search(), Redis necesita crear índices internos. Esto se ejecuta automáticamente al arrancar el servidor en el archivo de configuración base:
+
+```typescript
+export const initRedisIndices = async () => {
+  await Promise.all([
+    lobbyRepository.createIndex(),
+    gameRepository.createIndex(),
+    userSessionRepository.createIndex(),
+    shopRepository.createIndex(),
+  ]);
+};
+```
+> **Nota para desarrollo:** Si añades un campo nuevo a un esquema y necesitas buscar por él (añadiendo la propiedad indexed: true), debes reiniciar el servidor para que el índice se regenere.
+
+---
+
+## ⏱️ Conexión con BullMQ (Workers)
+
+Además de gestionar el estado del juego, nuestra instancia de Redis sirve como sistema de colas para **BullMQ**. BullMQ se encarga de los temporizadores asíncronos del juego (por ejemplo, forzar el paso de turno si un jugador no responde en 60 segundos o desactivar la Estrella Fugaz).
+
+Exportamos las credenciales parseadas directamente desde nuestra configuración principal para alimentar la cola:
+
+```typescript
+// Extraído de src/infrastructure/redis.ts
+const parsedUrl = new URL(redisUrlString);
+export const bullmqConnection = {
+  host: parsedUrl.hostname,
+  port: parseInt(parsedUrl.port || '6379', 10),
+  // ...
+};
+```
