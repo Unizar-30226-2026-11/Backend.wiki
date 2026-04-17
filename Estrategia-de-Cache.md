@@ -14,6 +14,31 @@ Nuestra API no consulta Redis y PostgreSQL de forma paralela, sino que sigue un 
 
 ---
 
+## 🏷️ Nomenclatura de Claves (Caché Pura)
+
+Para mantener el orden en memoria y evitar colisiones, utilizamos un patrón estricto de nomenclatura separado por dos puntos (/:/). El namespace para la caché pura siempre es /cache/.
+
+/namespace : dominio : subdominio : identificador/
+
+### 👤 Usuario (/UserService/)
+* /cache:user:profile:{u_id}/ -> Datos básicos y tablero activo.
+* /cache:user:economy:{u_id}/ -> Balance de monedas.
+* /cache:user:cards:{u_id}/ -> Inventario de cartas físicas.
+* /cache:user:boards:{u_id}/ -> Tableros desbloqueados.
+* /cache:user:decks:{u_id}/ -> Listado de mazos del jugador.
+* /cache:deck:{d_id}/ -> Contenido de un mazo específico.
+
+### 🤝 Social (/FriendService/)
+* /cache:friends:confirmed:{u_id}/ -> Grafo social (amigos).
+* /cache:friends:pending:{u_id}/ -> Solicitudes recibidas en espera.
+
+### 📖 Catálogo (/CollectionService/)
+* /cache:collections:all/ -> Listado maestro de colecciones.
+* /cache:collection:id:{col_id}/ -> Metadatos de una colección.
+* /cache:collection:cards:{col_id}/ -> Cartas pertenecientes a la colección.
+
+---
+
 ## 🛠️ Implementación Técnica (`cache.utils.ts`)
 
 Para evitar duplicar código en todos los servicios, hemos centralizado esta lógica en utilidades genéricas ubicadas en `src/shared/utils/cache.utils.ts`.
