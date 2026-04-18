@@ -9,13 +9,13 @@
 
 ### 🏗️ Arquitectura
 * [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)
-* [1. Base de Datos general](Base-de-Datos-General)
-  * [1.1 Prisma](Prisma-General)
-  * [1.2 Redis](Redis-General)
-  * [1.3 Estrategia de Caché](Estrategia-de-Cache)
-* [2. Diccionario de Datos](Diccionario-de-Datos)
-  * [2.1 Prisma](Prisma-Diccionario)
-  * [2.2 Redis](Redis-Diccionario)
+* [1. Base de Datos general](05-Base-de-Datos)
+  * [1.1 Prisma](BD_01_Prisma-General)
+  * [1.2 Redis](BD_02_Redis-General)
+  * [1.3 Estrategia de Caché](BD_03_Estrategia-de-Cache)
+* [2. Diccionario de Datos](BD_04_Diccionario-de-Datos)
+  * [2.1 Prisma](BD_04_01_Prisma-Diccionario)
+  * [2.2 Redis](BD_04_02_Redis-Diccionario)
 
 
 ### Sockets🔌
