@@ -10,7 +10,7 @@
 
 ### 🏗️ Arquitectura
 - **[Arquitectura del Proyecto](04-Arquitectura-del-Proyecto)** - Estructura y organización del código
-- **[Base de Datos](Base-de-Datos-General)** - Información sobre Prisma y el esquema de la base de datos
+- **[Base de Datos](05-Base-de-Datos)** - Información sobre Prisma y el esquema de la base de datos
 - **[Diccionario de Datos](06-Diccionario-de-Datos)** - Identificadores y formatos de datos
 - **[Sockets](Sockets-y-Services-relacionados)** - Sockets y servicios relacionados
 ### 🎮 Game Core

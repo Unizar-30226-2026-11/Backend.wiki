@@ -301,4 +301,4 @@ npm run format     # Formatea código con Prettier
 
 - Aprende sobre la lógica del juego: [Game Core — Motor de Juego](Core-02-Dixit-Engine)
 - Aprende cómo desarrollar en el proyecto: [Desarrollo](03-Desarrollo)
-- Entiende la configuración de la base de datos: [Base de Datos](Base-de-Datos-General)
+- Entiende la configuración de la base de datos: [Base de Datos](05-Base-de-Datos)
