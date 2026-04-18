@@ -33,6 +33,14 @@
 * [Tests Dixit](Core-06-Dixit-Test)
 * [Tests Stella](Core-07-Stella-Test)
 
+### 🧩 Adiciones al Juego
+* [Mecánicas y Reglas Extra (General)](Adiciones-01-General)
+  * [1. Casillas Especiales](Adiciones-02-Casillas)
+  * [2. Conflictos y Minijuegos](Adiciones-03-Minijuegos)
+  * [3. Estrella Fugaz](Adiciones-04-Estrella)
+  * [4. Tienda Diaria](Adiciones-05-Tienda)
+  
+
 ### 🔌 API Reference
 * [API Reference](API-01-Reference)
 
