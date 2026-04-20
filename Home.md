@@ -44,7 +44,10 @@
 - **[Sync de Tableros](Sync-03-Tableros)** - Sincronización de boards en DB/Storage
 
 ### ⚙️ CI/CD - Github Actions
-- **[Tests Core](CI_CD-01-Core)** - Integración continua y despliegue automático
+- **[Build CI/CD](CI_CD-01-Build)** - Comprobación de compilación y generación de artefactos
+- **[Dev CI/CD](CI_CD-02-Dev)** - Validación de arranque en modo desarrollo
+- **[Docker CI/CD](CI_CD-03-Docker)** - Publicación de la imagen Docker del backend
+- **[Tests CI/CD](CI_CD-04-Tests)** - Integración continua y despliegue automático
 
 ## 🚀 Inicio Rápido
 

@@ -58,4 +58,7 @@
 * [Sync - Tableros](Sync-03-Tableros)
 
 ### ⚙️ CI/CD - Github Actions
-* [Tests Core](CI_CD-01-Core)
+* [Build CI/CD](CI_CD-01-Build)
+* [Dev CI/CD](CI_CD-02-Dev)
+* [Docker CI/CD](CI_CD-03-Docker)
+* [Tests CI/CD](CI_CD-04-Tests)

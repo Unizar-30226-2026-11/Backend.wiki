@@ -374,10 +374,10 @@ Nuestro proyecto incluye validación automática mediante **GitHub Actions**. Cu
 - Los cambios en `src/core/engines/**` y `src/shared/types/**` activan los tests del motor
 - Solo se permite hacer merge si todos los tests pasan ✅
 
-Para conocer más detalles sobre el flujo de CI/CD, consulta la documentación sobre [GitHub Actions](CI_CD-01-Core).
+Para conocer más detalles sobre el flujo de CI/CD, consulta la documentación sobre [GitHub Actions](CI_CD-05-Tests).
 
 ## Próximos Pasos
 
 - Consulta la [Arquitectura del Proyecto](04-Arquitectura-del-Proyecto) para entender mejor la estructura
 - Lee sobre [Base de Datos](05-Base-de-Datos) para trabajar con Prisma
-- Revisa la [Documentación de CI/CD](CI_CD-01-Core) para entender el flujo automatizado
+- Revisa la [Documentación de CI/CD](CI_CD-05-Tests) para entender el flujo automatizado
