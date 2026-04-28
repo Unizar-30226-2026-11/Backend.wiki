@@ -20,6 +20,17 @@ El efecto de esta casilla varía drásticamente según el modo de juego activo:
 
 ---
 
+## 🌌 Casilla Bonus Random: Vórtice de Modo
+Esta casilla introduce una mecánica de inestabilidad dimensional. Al caer en ella, existe una **probabilidad del 65%** (configurable vía `CHANGE_OFFER_PROBABILITY`) de que el servidor ofrezca al jugador alterar las reglas de la partida.
+
+* **Mecánica Bidireccional:** * Si la partida está en modo **STANDARD**, se ofrece cambiar a **STELLA**.
+    * Si la partida está en modo **STELLA**, se ofrece volver a **STANDARD**.
+* **Evento:** El jugador recibe `server:game:mode_change_offer`.
+* **Acción de respuesta:** Para aceptar, el cliente debe enviar la acción `ACCEPT_MODE_CHANGE`.
+* **Impacto:** Al aceptar, se notifica a toda la sala mediante un evento especial y se actualiza el `mode` en el estado global, cambiando el motor de lógica (Engines) para la siguiente ronda.
+
+---
+
 ## ⚖️ Casilla de Equilibrio (CHECKPOINT_65)
 Actúa como un mecanismo de alcance (Catch-up). Al caer en este punto de control, los jugadores ganan puntos adicionales basados en su **puesto actual en el ranking global**. 
 
