@@ -42,6 +42,7 @@
 - **[Sync General](Sync-01-General)** - Orquestador para ejecutar todos los scripts `sync-*`
 - **[Sync de Cartas](Sync-02-Cartas)** - Subida de cartas y sincronización DB/Storage
 - **[Sync de Tableros](Sync-03-Tableros)** - Sincronización de boards en DB/Storage
+- **[Sync de UserHack](Sync-04-UserHack)** - Creación y configuración del usuario especial Keystudios
 
 ### ⚙️ CI/CD - Github Actions
 - **[Build CI/CD](CI_CD-01-Build)** - Comprobación de compilación y generación de artefactos

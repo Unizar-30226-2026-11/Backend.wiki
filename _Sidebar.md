@@ -56,6 +56,7 @@
 * [Sync - General](Sync-01-General)
 * [Sync - Cartas](Sync-02-Cartas)
 * [Sync - Tableros](Sync-03-Tableros)
+* [Sync - UserHack](Sync-04-UserHack)
 
 ### ⚙️ CI/CD - Github Actions
 * [Build CI/CD](CI_CD-01-Build)
