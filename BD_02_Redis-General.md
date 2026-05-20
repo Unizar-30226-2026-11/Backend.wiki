@@ -59,6 +59,7 @@ async getGame(lobbyCode: string): Promise<GameState | null> {
     scores: JSON.parse((data.scores as string) || '{}'),
   } as unknown as GameState;
 }
+```
 
 ## 🔍 Índices de Búsqueda (initRedisIndices)
 
